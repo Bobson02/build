@@ -1,0 +1,137 @@
+[
+    {
+        "id": "txn_2025_001",
+        "description": "Lunch at campus cafeteria",
+        "amount": 12.50,
+        "category": "Food",
+        "date": "2025-11-15",
+        "createdAt": "2025-11-15T10:30:00.000Z",
+        "updatedAt": "2025-11-15T10:30:00.000Z"
+    },
+    {
+        "id": "txn_2025_002",
+        "description": "Chemistry textbook and lab manual",
+        "amount": 189.99,
+        "category": "Books",
+        "date": "2025-11-10",
+        "createdAt": "2025-11-10T14:20:00.000Z",
+        "updatedAt": "2025-11-10T14:20:00.000Z"
+    },
+    {
+        "id": "txn_2025_003",
+        "description": "Monthly bus pass",
+        "amount": 85.00,
+        "category": "Transport",
+        "date": "2025-11-01",
+        "createdAt": "2025-11-01T09:15:00.000Z",
+        "updatedAt": "2025-11-01T09:15:00.000Z"
+    },
+    {
+        "id": "txn_2025_004",
+        "description": "Coffee with study group",
+        "amount": 8.75,
+        "category": "Entertainment",
+        "date": "2025-11-14",
+        "createdAt": "2025-11-14T16:45:00.000Z",
+        "updatedAt": "2025-11-14T16:45:00.000Z"
+    },
+    {
+        "id": "txn_2025_005",
+        "description": "University registration fee",
+        "amount": 1250.00,
+        "category": "Fees",
+        "date": "2025-11-05",
+        "createdAt": "2025-11-05T11:00:00.000Z",
+        "updatedAt": "2025-11-05T11:00:00.000Z"
+    },
+    {
+        "id": "txn_2025_006",
+        "description": "Dinner at Italian restaurant",
+        "amount": 24.99,
+        "category": "Food",
+        "date": "2025-11-12",
+        "createdAt": "2025-11-12T19:30:00.000Z",
+        "updatedAt": "2025-11-12T19:30:00.000Z"
+    },
+    {
+        "id": "txn_2025_007",
+        "description": "Concert tickets downtown",
+        "amount": 45.00,
+        "category": "Entertainment",
+        "date": "2025-11-08",
+        "createdAt": "2025-11-08T20:00:00.000Z",
+        "updatedAt": "2025-11-08T20:00:00.000Z"
+    },
+    {
+        "id": "txn_2025_008",
+        "description": "Uber ride to campus",
+        "amount": 12.35,
+        "category": "Transport",
+        "date": "2025-11-13",
+        "createdAt": "2025-11-13T08:15:00.000Z",
+        "updatedAt": "2025-11-13T08:15:00.000Z"
+    },
+    {
+        "id": "txn_2025_009",
+        "description": "Programming notebook and pens",
+        "amount": 15.50,
+        "category": "Books",
+        "date": "2025-11-07",
+        "createdAt": "2025-11-07T13:22:00.000Z",
+        "updatedAt": "2025-11-07T13:22:00.000Z"
+    },
+    {
+        "id": "txn_2025_010",
+        "description": "Coffee coffee shop study session",
+        "amount": 5.99,
+        "category": "Food",
+        "date": "2025-11-16",
+        "createdAt": "2025-11-16T15:10:00.000Z",
+        "updatedAt": "2025-11-16T15:10:00.000Z"
+    },
+    {
+        "id": "txn_2025_011",
+        "description": "Late-night pizza delivery",
+        "amount": 18.25,
+        "category": "Food",
+        "date": "2025-11-09",
+        "createdAt": "2025-11-09T23:45:00.000Z",
+        "updatedAt": "2025-11-09T23:45:00.000Z"
+    },
+    {
+        "id": "txn_2025_012",
+        "description": "Gym membership monthly fee",
+        "amount": 35.99,
+        "category": "Other",
+        "date": "2025-11-03",
+        "createdAt": "2025-11-03T10:00:00.000Z",
+        "updatedAt": "2025-11-03T10:00:00.000Z"
+    },
+    {
+        "id": "txn_2025_013",
+        "description": "Movie theater tickets",
+        "amount": 28.00,
+        "category": "Entertainment",
+        "date": "2025-11-11",
+        "createdAt": "2025-11-11T19:00:00.000Z",
+        "updatedAt": "2025-11-11T19:00:00.000Z"
+    },
+    {
+        "id": "txn_2025_014",
+        "description": "Breakfast at campus cafe",
+        "amount": 7.50,
+        "category": "Food",
+        "date": "2025-11-17",
+        "createdAt": "2025-11-17T08:30:00.000Z",
+        "updatedAt": "2025-11-17T08:30:00.000Z"
+    },
+    {
+        "id": "txn_2025_015",
+        "description": "Train ticket home for weekend",
+        "amount": 32.75,
+        "category": "Transport",
+        "date": "2025-11-06",
+        "createdAt": "2025-11-06T17:00:00.000Z",
+        "updatedAt": "2025-11-06T17:00:00.000Z"
+    }
+]

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Tests</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .test-suite {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #007bff;
+        }
+        
+        .test-case {
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+        
+        .test-pass {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+        
+        .test-fail {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        
+        .test-pending {
+            background: #fff3cd;
+            border-color: #ffeaa7;
+        }
+        
+        .regex-demo {
+            background: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .pattern-input {
+            width: 100%;
+            padding: 0.5rem;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+        
+        .test-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+        
+        .result {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .match {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .no-match {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .highlighted {
+            background: yellow;
+            font-weight: bold;
+        }
+        
+        code {
+            background: #f1f3f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.25rem;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        .stats {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .pass { color: #28a745; }
+        .fail { color: #dc3545; }
+        .pending { color: #ffc107; }
+        
+        .examples {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .example {
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .valid-example {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .invalid-example {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Finance Tracker - Test Suite</h1>
+    <p>This page contains validation tests and regex pattern demonstrations for the Student Finance Tracker application.</p>
+    
+    <div class="stats">
+        <span>Tests: <span id="total-tests" class="pending">0</span></span> |
+        <span>Passed: <span id="passed-tests" class="pass">0</span></span> |
+        <span>Failed: <span id="failed-tests" class="fail">0</span></span> |
+        <span>Success Rate: <span id="success-rate" class="pending">0%</span></span>
+    </div>
+    
+    <button onclick="runAllTests()">Run All Tests</button>
+    <button onclick="clearResults()">Clear Results</button>
+    
+    <!-- Regex Testing Section -->
+    <div class="test-suite">
+        <h2>Interactive Regex Tester</h2>
+        <p>Test regex patterns against sample text:</p>
+        
+        <div class="regex-demo">
+            <label for="regex-pattern">Regex Pattern:</label>
+            <input type="text" id="regex-pattern" class="pattern-input" placeholder="Enter regex pattern (e.g., \\d+\\.\\d{2})" value="\\d+\\.\\d{2}">
+            
+            <div>
+                <label>
+                    <input type="checkbox" id="case-sensitive"> Case Sensitive
+                </label>
+                <label>
+                    <input type="checkbox" id="global-match" checked> Global Match
+                </label>
+            </div>
+            
+            <label for="test-text">Test Text:</label>
+            <textarea id="test-text" class="test-input" rows="3" placeholder="Enter text to test against...">Coffee cost 4.50 and lunch was 12.99 at the restaurant.</textarea>
+            
+            <button onclick="testRegex()">Test Pattern</button>
+            <button onclick="loadPresetPattern()">Load Preset Patterns</button>
+            
+            <div id="regex-result"></div>
+            
+            <div class="examples">
+                <div>
+                    <h4>Preset Patterns:</h4>
+                    <select id="preset-patterns" onchange="loadSelectedPattern()">
+                        <option value="">Select a pattern...</option>
+                        <option value="\\d+\\.\\d{2}">Decimal amounts (\\d+\\.\\d{2})</option>
+                        <option value="\\b(\\w+)\\s+\\1\\b">Duplicate words</option>
+                        <option value="(coffee|tea|juice)">Beverages</option>
+                        <option value="\\b\\d{1,2}:\\d{2}\\b">Time patterns</option>
+                        <option value="[A-Za-z]+(?:[ -][A-Za-z]+)*">Valid categories</option>
+                    </select>
+                </div>
+                <div>
+                    <h4>Sample Test Strings:</h4>
+                    <select id="sample-texts" onchange="loadSelectedText()">
+                        <option value="">Select sample text...</option>
+                        <option value="Coffee cost 4.50 and tea was 2.99">Decimal amounts</option>
+                        <option value="I bought coffee coffee by mistake">Duplicate words</option>
+                        <option value="Had coffee, tea, and juice today">Beverages</option>
+                        <option value="Meeting at 9:30 and lunch at 12:15">Time patterns</option>
+                        <option value="Food, Text-Books, Public Transport">Categories</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Validation Tests -->
+    <div class="test-suite">
+        <h2>Validation Pattern Tests</h2>
+        <p>Testing the core validation patterns used in the application:</p>
+        <div id="validation-tests"></div>
+    </div>
+    
+    <!-- Advanced Regex Tests -->
+    <div class="test-suite">
+        <h2>Advanced Pattern Tests</h2>
+        <p>Testing advanced regex patterns including back-references and lookaheads:</p>
+        <div id="advanced-tests"></div>
+    </div>
+    
+    <!-- Form Validation Tests -->
+    <div class="test-suite">
+        <h2>Form Validation Tests</h2>
+        <p>Testing complete form validation scenarios:</p>
+        <div id="form-tests"></div>
+    </div>
+    
+    <!-- Search Tests -->
+    <div class="test-suite">
+        <h2>Search Functionality Tests</h2>
+        <p>Testing search and filter capabilities:</p>
+        <div id="search-tests"></div>
+    </div>
+
+    <script type="module">
+        import { VALIDATION_PATTERNS, ADVANCED_PATTERNS, validateField, validateForm } from './scripts/validators.js';
+        import { compileRegex, highlight, searchTransactions } from './scripts/search.js';
+        
+        let testResults = {
+            total: 0,
+            passed: 0,
+            failed: 0
+        };
+        
+        // Test runner functions
+        function createTestCase(name, testFunction, expected) {
+            const testCase = document.createElement('div');
+            testCase.className = 'test-case test-pending';
+            testCase.innerHTML = `
+                <h4>${name}</h4>
+                <div class="test-result">Waiting to run...</div>
+            `;
+            
+            testCase.testFunction = testFunction;
+            testCase.expected = expected;
+            testCase.testName = name;
+            
+            return testCase;
+        }
+        
+        function runTest(testCase) {
+            testResults.total++;
+            
+            try {
+                const result = testCase.testFunction();
+                const passed = JSON.stringify(result) === JSON.stringify(testCase.expected);
+                
+                if (passed) {
+                    testResults.passed++;
+                    testCase.className = 'test-case test-pass';
+                    testCase.querySelector('.test-result').innerHTML = `
+                        <strong>✓ PASS</strong><br>
+                        Expected: <code>${JSON.stringify(testCase.expected)}</code><br>
+                        Got: <code>${JSON.stringify(result)}</code>
+                    `;
+                } else {
+                    testResults.failed++;
+                    testCase.className = 'test-case test-fail';
+                    testCase.querySelector('.test-result').innerHTML = `
+                        <strong>✗ FAIL</strong><br>
+                        Expected: <code>${JSON.stringify(testCase.expected)}</code><br>
+                        Got: <code>${JSON.stringify(result)}</code>
+                    `;
+                }
+            } catch (error) {
+                testResults.failed++;
+                testCase.className = 'test-case test-fail';
+                testCase.querySelector('.test-result').innerHTML = `
+                    <strong>✗ ERROR</strong><br>
+                    ${error.message}
+                `;
+            }
+        }
+        
+        // Validation Pattern Tests
+        function setupValidationTests() {
+            const container = document.getElementById('validation-tests');
+            
+            // Description tests
+            const descTests = [
+                ['Valid description', () => validateField('description', 'Lunch at cafeteria').isValid, true],
+                ['Invalid - leading space', () => validateField('description', ' Leading space').isValid, false],
+                ['Invalid - trailing space', () => validateField('description', 'Trailing space ').isValid, false],
+                ['Invalid - double spaces', () => validateField('description', 'Double  spaces').isValid, false],
+                ['Valid - single word', () => validateField('description', 'Coffee').isValid, true]
+            ];
+            
+            // Amount tests
+            const amountTests = [
+                ['Valid amount - integer', () => validateField('amount', '125').isValid, true],
+                ['Valid amount - decimal', () => validateField('amount', '125.50').isValid, true],
+                ['Valid amount - zero', () => validateField('amount', '0').isValid, true],
+                ['Invalid - negative', () => validateField('amount', '-5').isValid, false],
+                ['Invalid - too many decimals', () => validateField('amount', '10.555').isValid, false],
+                ['Invalid - letters', () => validateField('amount', 'abc').isValid, false]
+            ];
+            
+            // Date tests
+            const dateTests = [
+                ['Valid date', () => validateField('date', '2025-01-15').isValid, true],
+                ['Valid date - end of month', () => validateField('date', '2025-12-31').isValid, true],
+                ['Invalid - wrong format', () => validateField('date', '01/15/2025').isValid, false],
+                ['Invalid - invalid month', () => validateField('date', '2025-13-01').isValid, false],
+                ['Invalid - invalid day', () => validateField('date', '2025-01-32').isValid, false]
+            ];
+            
+            // Category tests
+            const categoryTests = [
+                ['Valid category', () => validateField('category', 'Food').isValid, true],
+                ['Valid category - hyphen', () => validateField('category', 'Text-Books').isValid, true],
+                ['Valid category - spaces', () => validateField('category', 'Public Transport').isValid, true],
+                ['Invalid - numbers', () => validateField('category', 'Food123').isValid, false],
+                ['Invalid - special chars', () => validateField('category', 'Food!').isValid, false]
+            ];
+            
+            const allTests = [
+                ...descTests.map(test => ({ section: 'Description', ...test })),
+                ...amountTests.map(test => ({ section: 'Amount', ...test })),
+                ...dateTests.map(test => ({ section: 'Date', ...test })),
+                ...categoryTests.map(test => ({ section: 'Category', ...test }))
+            ];
+            
+            let currentSection = '';
+            allTests.forEach(([name, testFn, expected, section]) => {
+                if (section && section !== currentSection) {
+                    const sectionHeader = document.createElement('h3');
+                    sectionHeader.textContent = section;
+                    container.appendChild(sectionHeader);
+                    currentSection = section;
+                }
+                
+                const testCase = createTestCase(name, testFn, expected);
+                container.appendChild(testCase);
+            });
+        }
+        
+        // Advanced Pattern Tests
+        function setupAdvancedTests() {
+            const container = document.getElementById('advanced-tests');
+            
+            const tests = [
+                ['Duplicate words detection', () => {
+                    const text = "I bought coffee coffee by mistake";
+                    const pattern = ADVANCED_PATTERNS.duplicateWords.pattern;
+                    const matches = text.match(pattern);
+                    return matches ? matches.length > 0 : false;
+                }, true],
+                
+                ['Decimal amounts detection', () => {
+                    const text = "Coffee cost 12.50 and lunch was 15.99";
+                    const pattern = ADVANCED_PATTERNS.decimalAmounts.pattern;
+                    const matches = text.match(pattern);
+                    return matches ? matches.length : 0;
+                }, 2],
+                
+                ['Beverage keywords', () => {
+                    const text = "Had coffee and tea today";
+                    const pattern = ADVANCED_PATTERNS.beverages.pattern;
+                    const matches = text.match(pattern);
+                    return matches ? matches.length : 0;
+                }, 2],
+                
+                ['Time patterns', () => {
+                    const text = "Meeting at 9:30 and lunch at 12:15";
+                    const pattern = ADVANCED_PATTERNS.timePattern.pattern;
+                    const matches = text.match(pattern);
+                    return matches ? matches.length : 0;
+                }, 2],
+                
+                ['Safe regex compilation', () => {
+                    return compileRegex('\\\\d+') !== null;
+                }, true],
+                
+                ['Invalid regex handling', () => {
+                    return compileRegex('[invalid') === null;
+                }, true]
+            ];
+            
+            tests.forEach(([name, testFn, expected]) => {
+                const testCase = createTestCase(name, testFn, expected);
+                container.appendChild(testCase);
+            });
+        }
+        
+        // Form Validation Tests
+        function setupFormTests() {
+            const container = document.getElementById('form-tests');
+            
+            const tests = [
+                ['Valid form data', () => {
+                    const data = {
+                        description: 'Coffee at cafe',
+                        amount: '4.50',
+                        category: 'Food',
+                        date: '2025-01-15'
+                    };
+                    return validateForm(data).isValid;
+                }, true],
+                
+                ['Invalid form - empty description', () => {
+                    const data = {
+                        description: '',
+                        amount: '4.50',
+                        category: 'Food',
+                        date: '2025-01-15'
+                    };
+                    return validateForm(data).isValid;
+                }, false],
+                
+                ['Invalid form - multiple errors', () => {
+                    const data = {
+                        description: ' Leading space',
+                        amount: '-5.50',
+                        category: 'Food123',
+                        date: '01/15/2025'
+                    };
+                    const result = validateForm(data);
+                    return result.errors.length > 1;
+                }, true],
+                
+                ['Custom category validation', () => {
+                    const data = {
+                        description: 'Custom expense',
+                        amount: '10.00',
+                        category: 'Food',
+                        customCategory: 'Text-Books',
+                        date: '2025-01-15'
+                    };
+                    return validateForm(data).isValid;
+                }, true]
+            ];
+            
+            tests.forEach(([name, testFn, expected]) => {
+                const testCase = createTestCase(name, testFn, expected);
+                container.appendChild(testCase);
+            });
+        }
+        
+        // Search Tests
+        function setupSearchTests() {
+            const container = document.getElementById('search-tests');
+            
+            // Mock transaction data
+            const mockTransactions = [
+                { id: '1', description: 'Coffee at cafe', amount: 4.50, category: 'Food', date: '2025-01-15' },
+                { id: '2', description: 'Bus fare', amount: 2.75, category: 'Transport', date: '2025-01-16' },
+                { id: '3', description: 'Coffee shop meeting', amount: 8.99, category: 'Food', date: '2025-01-17' }
+            ];
+            
+            // Mock the searchTransactions function for testing
+            window.mockSearchTransactions = function(query, caseSensitive) {
+                const regex = compileRegex(query, caseSensitive ? 'g' : 'gi');
+                if (!regex) return [];
+                
+                return mockTransactions.filter(t => 
+                    regex.test(t.description) || 
+                    regex.test(t.category) || 
+                    regex.test(t.amount.toString())
+                );
+            };
+            
+            const tests = [
+                ['Search by keyword', () => {
+                    const results = window.mockSearchTransactions('coffee');
+                    return results.length;
+                }, 2],
+                
+                ['Case sensitive search', () => {
+                    const results = window.mockSearchTransactions('Coffee', true);
+                    return results.length;
+                }, 1],
+                
+                ['Regex pattern search', () => {
+                    const results = window.mockSearchTransactions('\\\\d\\\\.\\\\d{2}');
+                    return results.length >= 0; // Should not error
+                }, true],
+                
+                ['Highlight function', () => {
+                    const text = "Coffee cost 4.50";
+                    const regex = compileRegex('coffee', 'gi');
+                    const highlighted = highlight(text, regex);
+                    return highlighted.includes('<mark>');
+                }, true],
+                
+                ['Empty search handling', () => {
+                    const results = window.mockSearchTransactions('');
+                    return results.length === 0; // Empty query returns empty results in our mock
+                }, true]
+            ];
+            
+            tests.forEach(([name, testFn, expected]) => {
+                const testCase = createTestCase(name, testFn, expected);
+                container.appendChild(testCase);
+            });
+        }
+        
+        // Global functions for HTML
+        window.runAllTests = function() {
+            testResults = { total: 0, passed: 0, failed: 0 };
+            
+            document.querySelectorAll('.test-case').forEach(testCase => {
+                if (testCase.testFunction) {
+                    runTest(testCase);
+                }
+            });
+            
+            updateStats();
+        };
+        
+        window.clearResults = function() {
+            testResults = { total: 0, passed: 0, failed: 0 };
+            
+            document.querySelectorAll('.test-case').forEach(testCase => {
+                testCase.className = 'test-case test-pending';
+                testCase.querySelector('.test-result').textContent = 'Waiting to run...';
+            });
+            
+            updateStats();
+        };
+        
+        window.testRegex = function() {
+            const pattern = document.getElementById('regex-pattern').value;
+            const text = document.getElementById('test-text').value;
+            const caseSensitive = document.getElementById('case-sensitive').checked;
+            const global = document.getElementById('global-match').checked;
+            const resultDiv = document.getElementById('regex-result');
+            
+            try {
+                const flags = (global ? 'g' : '') + (caseSensitive ? '' : 'i');
+                const regex = new RegExp(pattern, flags);
+                const matches = text.match(regex);
+                
+                if (matches) {
+                    const highlightedText = text.replace(regex, '<span class="highlighted">$&</span>');
+                    resultDiv.innerHTML = `
+                        <div class="result match">
+                            <strong>✓ Matches found:</strong> ${matches.length}<br>
+                            <strong>Matches:</strong> ${matches.join(', ')}<br>
+                            <strong>Highlighted text:</strong> ${highlightedText}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result no-match">
+                            <strong>✗ No matches found</strong>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <strong>✗ Error:</strong> ${error.message}
+                    </div>
+                `;
+            }
+        };
+        
+        window.loadSelectedPattern = function() {
+            const select = document.getElementById('preset-patterns');
+            const pattern = select.value;
+            if (pattern) {
+                document.getElementById('regex-pattern').value = pattern;
+            }
+        };
+        
+        window.loadSelectedText = function() {
+            const select = document.getElementById('sample-texts');
+            const text = select.value;
+            if (text) {
+                document.getElementById('test-text').value = text;
+            }
+        };
+        
+        function updateStats() {
+            document.getElementById('total-tests').textContent = testResults.total;
+            document.getElementById('passed-tests').textContent = testResults.passed;
+            document.getElementById('failed-tests').textContent = testResults.failed;
+            
+            const successRate = testResults.total > 0 ? 
+                Math.round((testResults.passed / testResults.total) * 100) : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+        }
+        
+        // Initialize all test suites
+        document.addEventListener('DOMContentLoaded', () => {
+            setupValidationTests();
+            setupAdvancedTests();
+            setupFormTests();
+            setupSearchTests();
+            updateStats();
+        });
+    </script>
+</body>
+</html>

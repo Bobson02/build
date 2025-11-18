@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Finance Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <nav role="navigation" aria-label="Main navigation">
+            <div class="nav-brand">
+                <h1>Finance Tracker</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" data-section="dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#transactions" data-section="transactions" class="nav-link">Transactions</a></li>
+                <li><a href="#add" data-section="add" class="nav-link">Add New</a></li>
+                <li><a href="#settings" data-section="settings" class="nav-link">Settings</a></li>
+                <li><a href="#about" data-section="about" class="nav-link">About</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Status messages for screen readers -->
+        <div id="status-messages" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+        <div id="alert-messages" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active" role="region" aria-labelledby="dashboard-title">
+            <header class="section-header">
+                <h2 id="dashboard-title">Dashboard</h2>
+                <p class="section-description">Overview of your financial activity</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card" role="group" aria-labelledby="total-transactions-label">
+                    <h3 id="total-transactions-label">Total Transactions</h3>
+                    <span class="stat-value" id="total-count">0</span>
+                </div>
+                
+                <div class="stat-card" role="group" aria-labelledby="total-amount-label">
+                    <h3 id="total-amount-label">Total Amount</h3>
+                    <span class="stat-value" id="total-amount">$0.00</span>
+                </div>
+                
+                <div class="stat-card" role="group" aria-labelledby="top-category-label">
+                    <h3 id="top-category-label">Top Category</h3>
+                    <span class="stat-value" id="top-category">None</span>
+                </div>
+                
+                <div class="stat-card" role="group" aria-labelledby="last-7-days-label">
+                    <h3 id="last-7-days-label">Last 7 Days</h3>
+                    <span class="stat-value" id="last-7-days">$0.00</span>
+                </div>
+            </div>
+
+            <div class="budget-section">
+                <h3>Monthly Budget Status</h3>
+                <div class="budget-bar-container">
+                    <div class="budget-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Budget usage">
+                        <div class="budget-fill"></div>
+                    </div>
+                    <div class="budget-info">
+                        <span id="budget-remaining" aria-live="polite">$0 remaining</span>
+                        <span id="budget-total">/ $0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Weekly Spending Trend</h3>
+                <div class="simple-chart" id="weekly-chart" role="img" aria-label="Weekly spending trend chart"></div>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions-section" class="content-section" role="region" aria-labelledby="transactions-title">
+            <header class="section-header">
+                <h2 id="transactions-title">Transactions</h2>
+                <div class="section-controls">
+                    <div class="search-container" role="search" aria-labelledby="search-label">
+                        <h3 id="search-label" class="sr-only">Search and Filter Transactions</h3>
+                        
+                        <div class="search-input-group">
+                            <label for="search-input" class="sr-only">Search transactions</label>
+                            <input type="text" id="search-input" 
+                                   placeholder="Search transactions..." 
+                                   aria-describedby="search-help search-status"
+                                   aria-expanded="false"
+                                   aria-autocomplete="list"
+                                   role="combobox">
+                            
+                            <!-- Search suggestions container (created dynamically) -->
+                            <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions" style="display: none;"></div>
+                        </div>
+                        
+                        <div id="search-help" class="help-text">
+                            Try: "coffee", "/\d{3,}/" for large amounts, or "/book/i" for case-insensitive book search
+                        </div>
+                        
+                        <div class="search-options" role="group" aria-labelledby="search-options-label">
+                            <h4 id="search-options-label" class="sr-only">Search Options</h4>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="case-sensitive" aria-describedby="case-help">
+                                <span>Case sensitive</span>
+                            </label>
+                            <div id="case-help" class="help-text">Match letter case exactly</div>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="use-regex" aria-describedby="regex-help">
+                                <span>Use regex patterns</span>
+                            </label>
+                            <div id="regex-help" class="help-text">Enable regular expression patterns</div>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="advanced-search" aria-describedby="advanced-help">
+                                <span>Advanced search</span>
+                            </label>
+                            <div id="advanced-help" class="help-text">Fuzzy matching and semantic search</div>
+                        </div>
+                        
+                        <div id="search-status" class="search-status" aria-live="polite" aria-atomic="true"></div>
+                        <div id="result-count" class="result-count" aria-live="polite" aria-atomic="true"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="table-controls">
+                <div class="sort-controls" role="group" aria-label="Sort options">
+                    <label for="sort-by">Sort by:</label>
+                    <select id="sort-by" aria-label="Choose sort field">
+                        <option value="date">Date</option>
+                        <option value="description">Description</option>
+                        <option value="amount">Amount</option>
+                        <option value="category">Category</option>
+                    </select>
+                    <button id="sort-direction" aria-label="Toggle sort direction" title="Click to reverse sort order">
+                        <span class="sort-icon">↑</span>
+                    </button>
+                </div>
+
+                <div class="view-controls">
+                    <button id="toggle-view" aria-label="Toggle between table and card view" class="view-toggle">
+                        <span class="view-icon">📱</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="transactions-container">
+                <!-- Table view -->
+                <table id="transactions-table" class="transactions-table" role="table" aria-label="Transactions table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Category</th>
+                            <th scope="col" class="sr-only">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <!-- Transactions will be populated here -->
+                    </tbody>
+                </table>
+
+                <!-- Card view (mobile) -->
+                <div id="transactions-cards" class="transactions-cards">
+                    <!-- Transaction cards will be populated here -->
+                </div>
+
+                <div id="no-transactions" class="empty-state" style="display: none;">
+                    <h3>No transactions found</h3>
+                    <p>Add your first transaction to get started!</p>
+                    <button onclick="showSection('add')" class="btn btn-primary">Add Transaction</button>
+                    <button onclick="loadSampleData(); updateBasicStats(); updateTransactionTable(); showMessage('Sample data loaded!', 'success')" class="btn btn-secondary">Load Sample Data</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Transaction Section -->
+        <section id="add-section" class="content-section" role="region" aria-labelledby="add-title">
+            <header class="section-header">
+                <h2 id="add-title">Add Transaction</h2>
+                <p class="section-description">Record a new financial transaction</p>
+            </header>
+
+            <form id="transaction-form" class="transaction-form" novalidate>
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <input type="text" id="description" name="description" required 
+                           aria-describedby="description-help description-error">
+                    <div id="description-help" class="help-text">
+                        Enter a clear description (no leading/trailing spaces, no double spaces)
+                    </div>
+                    <div id="description-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount *</label>
+                    <div class="input-group">
+                        <span class="input-prefix" id="currency-symbol">$</span>
+                        <input type="text" id="amount" name="amount" required 
+                               aria-describedby="amount-help amount-error" aria-labelledby="currency-symbol">
+                    </div>
+                    <div id="amount-help" class="help-text">
+                        Enter amount with up to 2 decimal places (e.g., 10.50)
+                    </div>
+                    <div id="amount-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required 
+                            aria-describedby="category-help category-error">
+                        <option value="">Select category...</option>
+                        <option value="Food">Food</option>
+                        <option value="Books">Books</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Fees">Fees</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div id="category-help" class="help-text">
+                        Choose the transaction category
+                    </div>
+                    <div id="category-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" name="date" required 
+                           aria-describedby="date-help date-error">
+                    <div id="date-help" class="help-text">
+                        Select the transaction date
+                    </div>
+                    <div id="date-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custom-category">Custom Category</label>
+                    <input type="text" id="custom-category" name="customCategory" 
+                           aria-describedby="custom-category-help custom-category-error">
+                    <div id="custom-category-help" class="help-text">
+                        Create a new category (letters, spaces, and hyphens only)
+                    </div>
+                    <div id="custom-category-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span id="form-submit-text">Add Transaction</span>
+                    </button>
+                    <button type="button" id="cancel-edit" class="btn btn-secondary" style="display: none;">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="content-section" role="region" aria-labelledby="settings-title">
+            <header class="section-header">
+                <h2 id="settings-title">Settings</h2>
+                <p class="section-description">Configure your finance tracker</p>
+            </header>
+
+            <div class="settings-grid">
+                <div class="settings-group">
+                    <h3>Currency Settings</h3>
+                    <div class="form-group">
+                        <label for="base-currency">Base Currency</label>
+                        <select id="base-currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="exchange-rates">
+                        <h4>Exchange Rates (to USD)</h4>
+                        <div class="form-group">
+                            <label for="eur-rate">EUR Rate</label>
+                            <input type="number" id="eur-rate" step="0.0001" value="1.0850">
+                        </div>
+                        <div class="form-group">
+                            <label for="gbp-rate">GBP Rate</label>
+                            <input type="number" id="gbp-rate" step="0.0001" value="1.2650">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Budget Settings</h3>
+                    <div class="form-group">
+                        <label for="monthly-budget">Monthly Budget</label>
+                        <input type="number" id="monthly-budget" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Categories</h3>
+                    <div id="categories-list" class="categories-list">
+                        <!-- Categories will be populated here -->
+                    </div>
+                    <div class="form-group">
+                        <label for="new-category">Add New Category</label>
+                        <div class="input-group">
+                            <input type="text" id="new-category" placeholder="Category name">
+                            <button type="button" id="add-category" class="btn btn-secondary">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Data Management</h3>
+                    <div class="data-actions">
+                        <button id="export-data" class="btn btn-secondary">Export Data</button>
+                        <button id="import-data" class="btn btn-secondary">Import Data</button>
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button id="clear-data" class="btn btn-danger">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about-section" class="content-section" role="region" aria-labelledby="about-title">
+            <header class="section-header">
+                <h2 id="about-title">About</h2>
+                <p class="section-description">Learn more about this finance tracker</p>
+            </header>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>Purpose</h3>
+                    <p>This Student Finance Tracker helps you monitor and manage your educational expenses with powerful search capabilities, budget tracking, and comprehensive reporting features.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>✅ Regex-powered search and validation</li>
+                        <li>✅ Responsive mobile-first design</li>
+                        <li>✅ Accessible keyboard navigation</li>
+                        <li>✅ Local data persistence</li>
+                        <li>✅ Multi-currency support</li>
+                        <li>✅ Budget tracking with alerts</li>
+                        <li>✅ Data import/export</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <p>📧 Email: <a href="mailto:m.bonheur@alustudent.com">m.bonheur@alustudent.com</a></p>
+                        <p>🐱 GitHub: <a href="https://github.com/Bobson02/" target="_blank" rel="noopener noreferrer">github.com/Bobson02</a></p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h3>Keyboard Navigation</h3>
+                    <dl class="keyboard-shortcuts">
+                        <dt>Tab</dt>
+                        <dd>Navigate through interactive elements</dd>
+                        <dt>Enter/Space</dt>
+                        <dd>Activate buttons and links</dd>
+                        <dt>Escape</dt>
+                        <dd>Close modals and cancel operations</dd>
+                        <dt>Arrow Keys</dt>
+                        <dd>Navigate within form controls</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 Student Finance Tracker. Built with accessibility and performance in mind.</p>
+    </footer>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal" role="dialog" aria-labelledby="edit-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="edit-modal-title">Edit Transaction</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <form id="edit-form" class="transaction-form">
+                    <!-- Same form fields as add form -->
+                    <div class="form-group">
+                        <label for="edit-description">Description *</label>
+                        <input type="text" id="edit-description" name="description" required>
+                        <div class="error-message" id="edit-description-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-amount">Amount *</label>
+                        <div class="input-group">
+                            <span class="input-prefix">$</span>
+                            <input type="text" id="edit-amount" name="amount" required>
+                        </div>
+                        <div class="error-message" id="edit-amount-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-category">Category *</label>
+                        <select id="edit-category" name="category" required>
+                            <option value="">Select category...</option>
+                            <option value="Food">Food</option>
+                            <option value="Books">Books</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Fees">Fees</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="error-message" id="edit-category-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-date">Date *</label>
+                        <input type="date" id="edit-date" name="date" required>
+                        <div class="error-message" id="edit-date-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Update Transaction</button>
+                        <button type="button" class="modal-cancel btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="scripts/app.js"></script>
+    
+    <!-- Fallback navigation script for CORS issues -->
+    <script>
+        // Enhanced fallback system for file:// protocol
+        if (window.location.protocol === 'file:') {
+            console.warn('⚠️ Running from file:// protocol. ES6 modules may not work due to CORS.');
+            console.log('💡 For full functionality, serve from HTTP server: python -m http.server 8000');
+        }
+        
+        // Simple fallback navigation if modules fail to load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Setting up fallback navigation...');
+            
+            // Simple showSection function
+            window.showSection = window.showSection || function(sectionName) {
+                console.log('Fallback showSection called for:', sectionName);
+                
+                // Hide all sections
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Show target section
+                const targetSection = document.getElementById(sectionName + '-section');
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    
+                    // Update navigation
+                    const navLinks = document.querySelectorAll('.nav-link');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-section') === sectionName) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            };
+            
+            // Simple showMessage function
+            window.showMessage = window.showMessage || function(message, type) {
+                console.log('[' + (type || 'INFO').toUpperCase() + '] ' + message);
+            };
+            
+            // Set up navigation event listeners
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    if (section) {
+                        showSection(section);
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                    menuToggle.setAttribute('aria-expanded', !isExpanded);
+                    menuToggle.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Enhanced transaction form handling
+            const transactionForm = document.getElementById('transaction-form');
+            if (transactionForm) {
+                transactionForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('📝 Processing transaction with fallback system...');
+                    
+                    try {
+                        // Get form data
+                        const formData = new FormData(transactionForm);
+                        const transaction = {
+                            id: 'txn_' + Date.now(),
+                            description: formData.get('description') || '',
+                            amount: parseFloat(formData.get('amount') || 0),
+                            category: formData.get('category') || '',
+                            date: formData.get('date') || new Date().toISOString().split('T')[0],
+                            createdAt: new Date().toISOString(),
+                            updatedAt: new Date().toISOString()
+                        };
+                        
+                        // Basic validation
+                        if (!transaction.description.trim()) {
+                            showMessage('Description is required', 'error');
+                            return;
+                        }
+                        if (transaction.amount <= 0) {
+                            showMessage('Amount must be positive', 'error');
+                            return;
+                        }
+                        if (!transaction.category) {
+                            showMessage('Category is required', 'error');
+                            return;
+                        }
+                        
+                        // Save transaction
+                        const existingData = JSON.parse(localStorage.getItem('finance-tracker-data') || '[]');
+                        existingData.push(transaction);
+                        localStorage.setItem('finance-tracker-data', JSON.stringify(existingData));
+                        
+                        // Reset form
+                        transactionForm.reset();
+                        // Reset date to today
+                        const dateInput = document.getElementById('date');
+                        if (dateInput) {
+                            dateInput.value = new Date().toISOString().split('T')[0];
+                        }
+                        
+                        // Update displays
+                        updateBasicStats();
+                        updateTransactionTable();
+                        showMessage(`Transaction "${transaction.description}" added successfully!`, 'success');
+                        
+                        // Navigate to transactions to see the result
+                        setTimeout(() => {
+                            showSection('transactions');
+                        }, 1500);
+                        
+                    } catch (error) {
+                        console.error('Error adding transaction:', error);
+                        showMessage('Failed to add transaction: ' + error.message, 'error');
+                    }
+                });
+            }
+            
+            // Enhanced search functionality
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                let searchTimeout;
+                searchInput.addEventListener('input', function(e) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        const query = e.target.value.toLowerCase();
+                        filterTransactions(query);
+                    }, 300); // Debounce search
+                });
+            }
+            
+            function filterTransactions(query) {
+                try {
+                    const data = JSON.parse(localStorage.getItem('finance-tracker-data') || '[]');
+                    const filtered = query 
+                        ? data.filter(t => 
+                            t.description.toLowerCase().includes(query) ||
+                            t.category.toLowerCase().includes(query) ||
+                            t.amount.toString().includes(query) ||
+                            new Date(t.date).toLocaleDateString().includes(query)
+                          )
+                        : data;
+                    
+                    updateTransactionTable(filtered);
+                    
+                    const resultCount = document.getElementById('result-count');
+                    if (resultCount) {
+                        resultCount.textContent = `Found ${filtered.length} transaction${filtered.length !== 1 ? 's' : ''}`;
+                        resultCount.style.display = query ? 'block' : 'none';
+                    }
+                } catch (error) {
+                    console.error('Error filtering transactions:', error);
+                }
+            }
+            
+            // Set default date to today on load
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+            
+            // Load sample data if no data exists
+            setTimeout(function() {
+                try {
+                    const existingData = localStorage.getItem('finance-tracker-data');
+                    if (!existingData) {
+                        console.log('No existing data found, loading sample data...');
+                        loadSampleData();
+                    }
+                    updateBasicStats();
+                    updateTransactionTable();
+                } catch (error) {
+                    console.error('Error loading sample data:', error);
+                }
+            }, 1000);
+        });
+        
+        function loadSampleData() {
+            const sampleData = [
+                {
+                    "id": "txn_sample_001",
+                    "description": "Lunch at campus cafeteria",
+                    "amount": 12.50,
+                    "category": "Food",
+                    "date": "2025-11-15",
+                    "createdAt": "2025-11-15T10:30:00.000Z",
+                    "updatedAt": "2025-11-15T10:30:00.000Z"
+                },
+                {
+                    "id": "txn_sample_002",
+                    "description": "Chemistry textbook",
+                    "amount": 89.99,
+                    "category": "Books",
+                    "date": "2025-11-10",
+                    "createdAt": "2025-11-10T14:20:00.000Z",
+                    "updatedAt": "2025-11-10T14:20:00.000Z"
+                },
+                {
+                    "id": "txn_sample_003",
+                    "description": "Monthly bus pass",
+                    "amount": 85.00,
+                    "category": "Transport",
+                    "date": "2025-11-01",
+                    "createdAt": "2025-11-01T09:15:00.000Z",
+                    "updatedAt": "2025-11-01T09:15:00.000Z"
+                },
+                {
+                    "id": "txn_sample_004",
+                    "description": "Coffee with study group",
+                    "amount": 8.75,
+                    "category": "Entertainment",
+                    "date": "2025-11-14",
+                    "createdAt": "2025-11-14T16:45:00.000Z",
+                    "updatedAt": "2025-11-14T16:45:00.000Z"
+                }
+            ];
+            
+            try {
+                localStorage.setItem('finance-tracker-data', JSON.stringify(sampleData));
+                console.log('Sample data loaded successfully');
+                updateTransactionTable();
+            } catch (error) {
+                console.error('Error saving sample data:', error);
+            }
+        }
+        
+        function updateBasicStats() {
+            try {
+                const data = JSON.parse(localStorage.getItem('finance-tracker-data') || '[]');
+                
+                // Update total count
+                const totalCountEl = document.getElementById('total-count');
+                if (totalCountEl) totalCountEl.textContent = data.length;
+                
+                // Update total amount
+                const totalAmount = data.reduce((sum, t) => sum + t.amount, 0);
+                const totalAmountEl = document.getElementById('total-amount');
+                if (totalAmountEl) totalAmountEl.textContent = '$' + totalAmount.toFixed(2);
+                
+                // Update top category
+                const categories = {};
+                data.forEach(t => {
+                    categories[t.category] = (categories[t.category] || 0) + 1;
+                });
+                const topCategory = Object.keys(categories).reduce((a, b) => 
+                    categories[a] > categories[b] ? a : b, 'None');
+                const topCategoryEl = document.getElementById('top-category');
+                if (topCategoryEl) topCategoryEl.textContent = topCategory;
+                
+                console.log('Basic stats updated');
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+        
+        function updateTransactionTable(filteredData) {
+            try {
+                const data = filteredData || JSON.parse(localStorage.getItem('finance-tracker-data') || '[]');
+                const tbody = document.getElementById('transactions-tbody');
+                const emptyState = document.getElementById('no-transactions');
+                
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                if (data.length === 0) {
+                    if (emptyState) emptyState.style.display = 'block';
+                    return;
+                }
+                
+                if (emptyState) emptyState.style.display = 'none';
+                
+                data.forEach(transaction => {
+                    const row = document.createElement('tr');
+                    const date = new Date(transaction.date).toLocaleDateString();
+                    const amount = '$' + transaction.amount.toFixed(2);
+                    
+                    row.innerHTML = `
+                        <td>${date}</td>
+                        <td>${transaction.description}</td>
+                        <td class="amount-cell">${amount}</td>
+                        <td>${transaction.category}</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="alert('Edit functionality will be available when full app loads')">
+                                Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteTransaction('${transaction.id}')">
+                                Delete
+                            </button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+                console.log('Transaction table updated');
+            } catch (error) {
+                console.error('Error updating transaction table:', error);
+            }
+        }
+        
+        function deleteTransaction(id) {
+            try {
+                const data = JSON.parse(localStorage.getItem('finance-tracker-data') || '[]');
+                const newData = data.filter(t => t.id !== id);
+                localStorage.setItem('finance-tracker-data', JSON.stringify(newData));
+                updateTransactionTable();
+                updateBasicStats();
+                showMessage('Transaction deleted', 'success');
+            } catch (error) {
+                console.error('Error deleting transaction:', error);
+            }
+        }
+    </script>
+</body>
+</html>
